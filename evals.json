@@ -1,0 +1,35 @@
+{
+  "skill_name": "workflow-tracker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我刚跑完一个新实验：把Two-Stage Cascade的Stage 2分类器从MLP换成了SVM(linear, C=1, class_weight='balanced')。结果准确率从93.75%提升到94.79%，而且SVM是确定性的每次跑都一样。把实验结果记录下来。",
+      "expected_output": "在workflow.json中创建一条新实验记录，method=SVC, results含baseline_accuracy=93.75和new_accuracy=94.79, conclusion=SUCCESS, 并更新workflow.md",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我想试两个数据增强方案：1) 对少数类做随机翻转和旋转，看能不能提升泛化；2) 在DINOv2特征上做SMOTE过采样。都跑完了，第一个精度从93.75降到91.67，第二个也降到91.67，non-copper的F1直接崩到0。这俩方案都放弃。帮我记录。",
+      "expected_output": "创建2条实验记录在同一Task下，两条都conclusion=FAILED，第一条tags含data-augmentation和image-transform，第二条tags含feature-resampling",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "loss一直卡在0.055不降。排查后发现4个问题：1) Stage1只用BCE对不平衡mask效果差 2) attention loss写了但没调用 3) 判别器学习率是生成器5倍 4) 感知损失缺低层纹理。做了5个修复：BCE改Dice+BCE组合、激活attention loss、D的lr从0.001对齐到0.0002、新增R1梯度惩罚和Feature Matching、VGG加block1。现在Valloss终于开始下降了。记录这次改动。",
+      "expected_output": "创建一条实验记录，parameters字段包含旧值和新值的对照（如BCE→Dice+BCE, D_lr:0.001→0.0002），method列出5个修复点，conclusion=SUCCESS",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "今天做了三件事：1) 把SE-UNet的编码器通道数翻倍（32→64, 64→128, 128→256, 256→512）2) l1_weight从100调到150，adv_weight从0.5调到1.0 3) 新增了gradient_weight=10和perceptual_weight=10。训练了400个epoch，生成质量有明显改善。帮我记录一下今天的改动。",
+      "expected_output": "创建实验记录，parameters字段清晰列出所有通道数变化和权重变化（用old→new格式），tags包含architecture和hyperparameter-tuning",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "把这两周的工作生成一份进展报告，要PPT和Word都要，10页PPT就行。主要讲做了哪些实验、哪些成功了哪些失败了、现在精度到哪了。",
+      "expected_output": "识别为工程项目 → 生成 workflow.md + workflow.docx.json + workflow.pptx.json 三个中间文件。JSON文件包含结构化内容（标题/段落/表格/图表引用），不包含样式。提示用户可后续用工具渲染。",
+      "files": ["workflow.json"]
+    }
+  ]
+}
