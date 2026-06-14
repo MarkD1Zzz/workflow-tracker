@@ -1,6 +1,6 @@
 ---
 name: workflow-tracker
-description: 全程自动记录工作流程与实验。当用户进行任何ML/AI实验、模型训练、超参数调优、精度对比、数据分析、代码改动导致结果变化时，自动检测并记录。无需用户说"记录"——检测到实验行为即自动触发。工程项目输出 workflow.json+workflow.md，论文实验输出 CHANGELOG.md+experiment_log.md。手动触发时生成 docx.json+pptx.json 中间格式供后续渲染。
+description: 全程自动记录ML/AI实验工作流。检测模型训练、超参数调优、精度对比、数据分析时自动触发并结构化存储。Auto-records ML/AI experiment workflows silently. Detects model training, hyperparameter tuning, accuracy comparisons, data analysis in real time. Engineering projects output workflow.json+workflow.md; paper projects output CHANGELOG.md+experiment_log.md. Generates docx.json+pptx.json on demand.
 ---
 
 # Workflow & Experiment Tracker
