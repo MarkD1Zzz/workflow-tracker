@@ -87,7 +87,7 @@ Claude：已记录。SVM(linear) → SUCCESS，delta +1.04pp。
 ```
 你：跑完了注意力模块消融，SE 94.2%, CBAM 94.8%, FAA 96.1%
 
-Claude：检测到论文项目（F:/论文/）。
+Claude：检测到论文项目。
        → CHANGELOG.md 追加时间线条目
        → experiment_log.md 追加详细实验记录
 ```
@@ -189,7 +189,7 @@ FAA 显著优于 SE 和 CBAM，消融实验验证了注意力冗余假设。
 
 **触发信号**: "核查 XX"、"这个实验跑过吗"、"XX 是我的工作不是引用"、"XX 从未存在"、"配图需要改吗"
 
-**作用域**: `F:/论文/` 论文项目（硬编码 RFS/EAAI 已知架构事实，避免重复核查）。
+**作用域**: 自动绑定到当前论文项目目录；内置架构事实模板，可按项目自定义。
 
 ---
 
@@ -239,7 +239,7 @@ MIT © 2026
 
 ## 致谢
 
-基于 [Claude Code Skills](https://docs.anthropic.com/en/docs/claude-code/skills) 框架构建。灵感来源于焊接缺陷分类、ConvNeXt-FAA 论文研究、spot_welding_gan GAN 训练三个真实项目的实验管理需求。
+基于 [Claude Code Skills](https://docs.anthropic.com/en/docs/claude-code/skills) 框架构建。灵感来源于计算机视觉、缺陷检测、生成模型等真实 ML 项目的实验管理需求。
 
 ---
 

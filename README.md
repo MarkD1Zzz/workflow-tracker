@@ -87,7 +87,7 @@ Claude: Recorded. SVM(linear) → SUCCESS, delta +1.04pp.
 ```
 You: Finished attention module ablation. SE 94.2%, CBAM 94.8%, FAA 96.1%.
 
-Claude: Paper project detected (F:/paper/).
+Claude: Paper project detected.
        → CHANGELOG.md appended with timeline entry
        → experiment_log.md appended with detailed record
 ```
@@ -189,7 +189,7 @@ Six-step closed-loop verification for academic paper manuscripts. Activated when
 
 **Trigger signals**: "verify X", "was this experiment actually run?", "X is my work not a citation", "X never existed", "sync figures"
 
-**Scoped to**: `F:/论文/` paper project (hardcoded architecture facts for RFS/EAAI context).
+**Scoped to**: Automatically binds to the active paper project directory; ships with architecture fact templates that can be customized per project.
 
 ---
 
@@ -239,7 +239,7 @@ MIT © 2026
 
 ## Credits
 
-Built on the [Claude Code Skills](https://docs.anthropic.com/en/docs/claude-code/skills) framework. Inspired by real-world experiment management needs from welding defect classification, ConvNeXt-FAA paper research, and spot_welding_gan GAN training projects.
+Built on the [Claude Code Skills](https://docs.anthropic.com/en/docs/claude-code/skills) framework. Inspired by real-world experiment management needs across computer vision, defect detection, and generative model research.
 
 ---
 
