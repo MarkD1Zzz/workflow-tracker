@@ -96,31 +96,33 @@ description: 论文手稿完整性校验。当用户质疑手稿中的数据归�
 更新项目记忆文件，记录所有修改和最终状态。
 
 ```
-文件: C:\Users\Administrator\.claude\projects\F----\memory\eaai-manuscript-status.md
-      C:\Users\Administrator\.claude\projects\F----\memory\MEMORY.md
-内容: 修改时间线、最终架构定义、Table 状态、残余注意事项
+操作: 查找 memory/ 目录下的项目记忆文件 → 更新修改时间线、最终架构定义、Table状态、残余注意事项
+      若无 memory/ 目录则跳过，但提示用户考虑创建
 ```
 
-## 项目上下文
+## 项目上下文（自动检测）
 
-此 skill 绑定到论文项目 `F:/论文/`，关键路径：
+首次触发时，自动扫描当前工作目录确定论文项目结构：
 
-| 文件 | 路径 | 角色 |
-|------|------|------|
-| 原始 RFS 论文 | `02_论文手稿_manuscript/tex/manuscript.tex` | 溯源真相来源 |
-| EAAI 手稿 | `02_论文手稿_manuscript/tex/manuscript_eaai.tex` | 主要修改目标 |
-| 配图脚本 | `02_论文手稿_manuscript/scripts/generate_figures_nature.py` | 同步修改 |
-| 配图输出 | `02_论文手稿_manuscript/figures/` | SVG+PDF+TIFF+PNG |
-| 记忆目录 | `C:\Users\Administrator\.claude\projects\F----\memory\` | 持久化 |
+```
+检测规则:
+- 原始论文: 搜索 */tex/manuscript.tex 或用户指定
+- 当前手稿: 搜索 */tex/manuscript_eaai.tex 或 *main.tex
+- 配图脚本: 搜索 */scripts/generate_figures*.py
+- 配图输出: 搜索 */figures/ 目录
+- 记忆目录: 查询 CLAUDE.md 或 memory/ 下的项目记忆文件
+```
 
-## 已知架构事实（硬编码，避免重复核查）
+如果无法自动检测，询问用户关键文件路径。
 
-- **RFS** = ResNet-50 + FPN(含Dilated Conv) + Swin Transformer (35.93M)
-- **RFS 不含** Focal Attention（旧稿遗留错误）
-- **FCA** = Xiao et al. 方法，来自 xiao2023fine，是对比基线（非 RFS 组件）
-- **RFS 已跑消融**: w/o Swin Trans. (Δ=+0.0022), w/o FPN (Δ=-0.1855)
-- **RFS 未跑消融**: w/o Dil. Conv., w/o All Attn, w/o Focal Attn
-- **Table 2 ResNet-50**: 仅3行 (Full, w/o Swin Trans., w/o FPN)
+## 已知事实（按项目缓存）
+
+首次核查时从以下来源提取并缓存已知事实，后续核查复用：
+1. 原始论文/代码中的架构定义
+2. 用户的实验记录（experiment_log.md 或对话历史）
+3. 项目记忆文件中的已确认结论
+
+缓存过期条件：用户说"修改了"/"新增实验"/"架构变更"时清空重建。
 
 ## 已知陷阱（从真实踩坑中提取，每次核查必对照）
 
@@ -129,7 +131,7 @@ description: 论文手稿完整性校验。当用户质疑手稿中的数据归�
 | 1 | **脚本陈旧 F1 值** | 修改 tex 表格后忘记同步更新配图脚本中硬编码的数值 | `grep -n "0\.[0-9]\{4\}" scripts/*.py` 与表格逐值比对 |
 | 2 | **Loss 函数混用** | CE Loss 训练的基线模型与 CB Focal Loss 训练的本方法放在同一张对比图，表面数字不可比 | 检查每个 fig 函数中数据点来源，确认是否有 CE/CB 混用 |
 | 3 | **删除行后 multirow 未更新** | 从表格删行时遗漏 `\multirow{N}` 的 N 值更新 | `grep multirow` 并对照表格实际行数 |
-| 4 | **陈旧计数在正文中** | "15 comparisons"、"97 training runs" 等计数在删行后未重新统计 | `grep -nE "[0-9]+ (comparisons|runs|variants|rows)" tex/*.tex` |
+| 4 | **陈旧计数在正文中** | 正文中的 "N comparisons/runs/variants" 等计数值在删行后未重新统计 | `grep -nE "[0-9]+ (comparisons|runs|variants|rows)" tex/*.tex` 然后手动验证 |
 | 5 | **Focal ≠ Focal** | "Focal Loss"(loss 函数) 与 "Focal Attention"(架构组件) 是两个概念，grep 时可能混淆 | 视觉确认每个"Focal"的上下文 |
 
 ## 关键规则
