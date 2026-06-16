@@ -30,7 +30,7 @@ npx skills add workflow-tracker -g
 或从本地安装：
 
 ```bash
-git clone https://github.com/你的用户名/workflow-tracker.git
+git clone https://github.com/MarkD1Zzz/workflow-tracker.git
 npx skills add ./workflow-tracker -g
 ```
 
@@ -172,16 +172,40 @@ FAA 显著优于 SE 和 CBAM，消融实验验证了注意力冗余假设。
 
 ---
 
+## 子技能
+
+### manuscript-check — 论文手稿完整性校验
+
+学术论文手稿的六步闭环验证。当你质疑数据归属、架构命名、消融实验真实性或叙事一致性时自动触发。
+
+| 步骤 | 操作 |
+|------|------|
+| 1. 溯源核查 | 以原始论文/代码为唯一真相来源，与手稿逐项对比 |
+| 2. 影响面分析 | Grep 目标术语所有出现位置，评估修改波及范围 |
+| 3. 批量修改 | 一次性同步修改 tex 正文、表格、配图脚本 |
+| 4. 残留检查 | 修改后 grep 验证旧术语全文零命中 |
+| 5. 一致性审计 | 检测段落间的数字/术语/证据矛盾 |
+| 6. 记忆持久化 | 更新项目记忆文件，记录最终状态 |
+
+**触发信号**: "核查 XX"、"这个实验跑过吗"、"XX 是我的工作不是引用"、"XX 从未存在"、"配图需要改吗"
+
+**作用域**: `F:/论文/` 论文项目（硬编码 RFS/EAAI 已知架构事实，避免重复核查）。
+
+---
+
 ## 仓库结构
 
 ```
 workflow-tracker/
-├── SKILL.md          # 技能主文件（Claude Code 加载入口）
-├── README.md         # 英文文档
-├── README_zh.md      # 本文档（中文）
-├── LICENSE           # MIT 许可证
-├── evals.json        # 6 个测试用例，25 条断言
-└── .gitignore
+├── SKILL.md               # 技能主文件（Claude Code 加载入口）
+├── SKILL_EN.md            # 英文技能定义
+├── README.md              # 英文文档
+├── README_zh.md           # 本文档（中文）
+├── LICENSE                # MIT 许可证
+├── evals.json             # 6 个测试用例，25 条断言
+├── .gitignore
+└── manuscript-check/      # 子技能：论文手稿完整性校验
+    └── SKILL.md           # 六步验证工作流
 ```
 
 ---
@@ -216,3 +240,22 @@ MIT © 2026
 ## 致谢
 
 基于 [Claude Code Skills](https://docs.anthropic.com/en/docs/claude-code/skills) 框架构建。灵感来源于焊接缺陷分类、ConvNeXt-FAA 论文研究、spot_welding_gan GAN 训练三个真实项目的实验管理需求。
+
+---
+
+## 更新日志
+
+### v1.1.0 (2026-06-16)
+- **新增**: `manuscript-check` 子技能 — 论文手稿六步完整性校验
+  - 溯源原始论文与手稿交叉比对 + grep 影响面分析
+  - 多段落批量编辑（tex 正文 + 表格 + 配图脚本同步修改）
+  - 改后残留检查 + 叙事一致性审计
+  - 自动记忆文件持久化
+- **改进**: 首次加载论文项目时自动初始化 CHANGELOG.md + experiment_log.md
+
+### v1.0.0 (2026-06-14)
+- 初始发布
+- ML 实验自动检测 & 静默记录
+- 双模式输出：工程（`workflow.json` + `workflow.md`）/ 论文（`CHANGELOG.md` + `experiment_log.md`）
+- 三级结构：Phase → Task → Experiment
+- 报告生成：`.docx.json` + `.pptx.json` 中间格式

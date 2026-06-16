@@ -30,7 +30,7 @@ npx skills add workflow-tracker -g
 Or from a local clone:
 
 ```bash
-git clone https://github.com/YOUR_USER/workflow-tracker.git
+git clone https://github.com/MarkD1Zzz/workflow-tracker.git
 npx skills add ./workflow-tracker -g
 ```
 
@@ -172,16 +172,40 @@ FAA significantly outperforms SE and CBAM. Ablation validates the attention redu
 
 ---
 
+## Sub-Skills
+
+### manuscript-check — Paper Manuscript Integrity Checker
+
+Six-step closed-loop verification for academic paper manuscripts. Activated when you question data provenance, architecture naming, ablation authenticity, or narrative consistency.
+
+| Step | Action |
+|------|--------|
+| 1. Source Verification | Trace back to original paper/code as ground truth |
+| 2. Impact Analysis | Grep all occurrences across manuscript, estimate blast radius |
+| 3. Batch Edit | Sync tex body, tables, figure scripts in one pass |
+| 4. Residue Check | Verify old terms reach zero hits post-edit |
+| 5. Consistency Audit | Detect contradictions between sections (numeric, terminology, evidence) |
+| 6. Memory Persist | Update project memory files with final state |
+
+**Trigger signals**: "verify X", "was this experiment actually run?", "X is my work not a citation", "X never existed", "sync figures"
+
+**Scoped to**: `F:/论文/` paper project (hardcoded architecture facts for RFS/EAAI context).
+
+---
+
 ## Repo Structure
 
 ```
 workflow-tracker/
-├── SKILL.md          # Main skill file (Claude Code entry point)
-├── README.md         # This file (English)
-├── README_zh.md      # Chinese documentation
-├── LICENSE           # MIT
-├── evals.json        # 6 test cases, 25 assertions
-└── .gitignore
+├── SKILL.md               # Main skill file (Claude Code entry point)
+├── SKILL_EN.md            # English skill definition
+├── README.md              # This file (English)
+├── README_zh.md           # Chinese documentation
+├── LICENSE                # MIT
+├── evals.json             # 6 test cases, 25 assertions
+├── .gitignore
+└── manuscript-check/      # Sub-skill: paper manuscript integrity checker
+    └── SKILL.md           # Six-step verification workflow
 ```
 
 ---
@@ -216,3 +240,22 @@ MIT © 2026
 ## Credits
 
 Built on the [Claude Code Skills](https://docs.anthropic.com/en/docs/claude-code/skills) framework. Inspired by real-world experiment management needs from welding defect classification, ConvNeXt-FAA paper research, and spot_welding_gan GAN training projects.
+
+---
+
+## Changelog
+
+### v1.1.0 (2026-06-16)
+- **New**: `manuscript-check` sub-skill — six-step paper manuscript integrity verification
+  - Source-to-manuscript cross-referencing with grep impact analysis
+  - Multi-section batch editing (tex + tables + figure scripts)
+  - Post-edit residue checking + narrative consistency audit
+  - Automatic memory file persistence
+- **Improved**: Bootstrap CHANGELOG.md + experiment_log.md on first paper project load
+
+### v1.0.0 (2026-06-14)
+- Initial release
+- Auto-detect & silent logging for ML experiments
+- Dual-mode output: engineering (`workflow.json` + `workflow.md`) / paper (`CHANGELOG.md` + `experiment_log.md`)
+- Three-level structure: Phase → Task → Experiment
+- Report generation: `.docx.json` + `.pptx.json` intermediate format
