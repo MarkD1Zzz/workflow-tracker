@@ -174,22 +174,26 @@ FAA significantly outperforms SE and CBAM. Ablation validates the attention redu
 
 ## Sub-Skills
 
-### manuscript-check — Paper Manuscript Integrity Checker
+### manuscript-check — Academic Manuscript Integrity Verifier
 
-Six-step closed-loop verification for academic paper manuscripts. Activated when you question data provenance, architecture naming, ablation authenticity, or narrative consistency.
+A structured six-step audit pipeline for academic manuscripts. Designed to catch the errors that survive multiple rounds of self-editing: stale counts after table row deletion, figure scripts holding outdated metric values, loss-function mismatches in comparison charts, and narrative claims that drifted out of sync with the data.
 
-| Step | Action |
-|------|--------|
-| 1. Source Verification | Trace back to original paper/code as ground truth |
-| 2. Impact Analysis | Grep all occurrences across manuscript, estimate blast radius |
-| 3. Batch Edit | Sync tex body, tables, figure scripts in one pass |
-| 4. Residue Check | Verify old terms reach zero hits post-edit |
-| 5. Consistency Audit | Detect contradictions between sections (numeric, terminology, evidence) |
-| 6. Memory Persist | Update project memory files with final state |
+**What it checks:**
 
-**Trigger signals**: "verify X", "was this experiment actually run?", "X is my work not a citation", "X never existed", "sync figures"
+| Audit | Target | Example |
+|-------|--------|---------|
+| Data provenance | Table rows traceable to actual experiments | "Was every ablation row actually run?" |
+| Architecture attribution | Component naming matches original source | "Is this module ours or a cited baseline?" |
+| Cross-file consistency | Manuscript ↔ figure scripts ↔ experiment logs | F1 values in `fig1_scatter()` matching Table 2 |
+| Benchmark fairness | Same loss function across compared methods | "CE Loss baselines vs. CB Focal Loss ours in one chart?" |
+| Stale counts | "N comparisons/runs/variants" after row deletion | `\multirow{N}` still correct after removing rows |
+| Narrative drift | Claims between sections don't contradict | "Backbone-dependent" vs. "universally redundant" |
 
-**Scoped to**: Automatically binds to the active paper project directory; ships with architecture fact templates that can be customized per project.
+**Workflow:** Source verification → impact-surface grep analysis → one-pass batch editing (tex + tables + figure scripts) → residue sweep → script-to-table data cross-audit → memory persistence.
+
+**Trigger signals:** "verify X", "was this experiment actually run?", "X never existed in this architecture", "do the figures need updating?", "check consistency".
+
+**Scope:** Auto-detects the active paper project directory. Architecture facts are extracted and cached per project on first run, not hardcoded.
 
 ---
 
@@ -244,6 +248,11 @@ Built on the [Claude Code Skills](https://docs.anthropic.com/en/docs/claude-code
 ---
 
 ## Changelog
+
+### v1.2.0 (2026-06-17)
+- **Enhanced**: `manuscript-check` — script-to-table data cross-audit, benchmark fairness checks, known-pitfalls reference table
+- **Fixed**: Removed all hardcoded local paths and project-specific facts; replaced with auto-detection and per-project caching
+- **Improved**: README sub-skill documentation with audit-dimension table and concrete examples
 
 ### v1.1.0 (2026-06-16)
 - **New**: `manuscript-check` sub-skill — six-step paper manuscript integrity verification
